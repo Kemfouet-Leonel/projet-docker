@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Livre d'or — Site Dynamique Docker</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+    form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
+    input, textarea, button { padding: 10px; font-size: 1rem; }
+    article { border-bottom: 1px solid #ddd; padding: 12px 0; }
+    small { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Livre d'or Dockerisé <small>({{ env }})</small></h1>
+
+  <form method="POST" action="/">
+    <input type="text" name="author" placeholder="Votre nom" required>
+    <textarea name="content" rows="3" placeholder="Votre message..." required></textarea>
+    <button type="submit">Publier le message</button>
+  </form>
+
+  <h2>Messages enregistrés ({{ messages|length }})</h2>
+  {% for msg in messages %}
+    <article>
+      <strong>{{ msg["author"] }}</strong> <small>— {{ msg["created_at"] }}</small>
+      <p>{{ msg["content"] }}</p>
+    </article>
+  {% else %}
+    <p>Aucun message pour le moment.</p>
+  {% endfor %}
+</body>
+</html>
