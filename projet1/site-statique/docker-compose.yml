@@ -1,0 +1,16 @@
+services:        
+  web:
+    container_name: site-statique-nginx 
+    # construction de l'image à partir du Dockerfile situé dans le répertoire courant
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: site-statique:1.0
+    container_name: site-statique-nginx
+    ports:
+      - "8080:80"     # mapping des ports
+    volumes:
+    # Monte le dossier local ./html en lecture seule dans le répertoire web de Nginx
+    # Permet de modifier index.html sans reconstruire l'image à chaque changement
+      - .html:/usr/share/nginx/html:ro  
+    restart: unless-stopped    # Redémarre automatiquement le conteneur s'il plante
