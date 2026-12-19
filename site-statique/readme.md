@@ -115,13 +115,13 @@ docker compose up -d --build
 
 Une fois le conteneur démarré, vérifiez son bon fonctionnement à l'aide des étapes suivantes :
 
-### 1. Vérification de l'état du conteneur
+##### 1. Vérification de l'état du conteneur
 Assurez-vous que le conteneur est bien en cours d'exécution (`Up`) :
 ```bash
 docker ps 
 ```
 
-### 2. Test fonctionnel HTTP
+##### 2. Test fonctionnel HTTP
 Interrogez le serveur web local sur le port `8080` :
 ```bash
 curl -i http://localhost:8080
@@ -135,26 +135,3 @@ curl -i http://localhost:8080
 
 
 ---
-
-## 📦 Gestion Git et Bonnes Pratiques
-
-Pour sauvegarder proprement ce projet sur votre dépôt GitHub :
-
-1. **Initialiser le dépôt local :**
-   ```bash
-   git init
-   ```
-
-2. **Créer un fichier `.gitignore` et `.dockerignore` :**
-   ```bash
-   echo -e ".DS_Store \n*.log" > .gitignore
-   echo -e ".git \n .gitignore \n README.md \n docker-compose.yml" > .dockerignore
-   ```
-
-3. **Effectuer le premier commit et pousser :**
-   ```bash
-   git add .
-   git commit -m "feat: initialisation du site statique Nginx avec Docker"
-   git push
-   ```
-

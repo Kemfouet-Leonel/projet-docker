@@ -1,0 +1,15 @@
+# Première étape
+FROM alpine:3.22 AS builder
+
+WORKDIR /app
+
+RUN echo "Fichier généré pendant la construction" > resultat.txt
+
+# Deuxième étape
+FROM alpine:3.22 AS production
+
+WORKDIR /app
+
+COPY --from=builder /app/resultat.txt .
+
+CMD ["cat", "resultat.txt"]

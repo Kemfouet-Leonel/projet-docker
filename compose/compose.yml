@@ -1,0 +1,33 @@
+services:
+
+  site1:
+    build:
+      context: ./serveur1     # chemin du dossier contenant le Dockerfile
+    container_name: serveur1      # Nom du conteneur 
+    image: entreprise-web:v1  # nom et tag de l'image construite
+    ports:
+      - "${SITE1_PORT}:80"
+    environment:
+      APP_NAME: "TechSolutions"
+      APP_ENV: "${ENVIRONMENT}"
+    networks:
+      - reseau-compose
+    restart: unless-stopped
+
+  site2:
+    build:
+      context: ./serveur2
+    container_name: serveur2
+    image: formation-web:v1
+    ports:
+      - "${SITE2_PORT}:80"
+    environment:
+      APP_NAME: "Formation DevOps"
+      APP_ENV: "${ENVIRONMENT}"
+    networks:
+      - reseau-compose
+    restart: unless-stopped
+
+networks:
+  reseau-compose:
+    driver: bridge

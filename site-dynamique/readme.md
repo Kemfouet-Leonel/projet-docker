@@ -45,22 +45,15 @@ site-dynamique/
 
 ---
 
-## ⚙️ Installation et Configuration
-
-### 1. Création de l'arborescence
+## ⚙️ Création de l'arborescence
 
 ```bash
 mkdir -p site-dynamique/templates site-dynamique/tests
 cd site-dynamique
 ```
 
-### 2. Dépendances Python (`requirements.txt`)
 
-```text
-flask==3.0.3
-```
-
-### 5. Recette Docker (`Dockerfile`)
+### 1. Recette Docker (`Dockerfile`)
 
 ```dockerfile
 FROM python:3.12-slim
@@ -83,7 +76,7 @@ EXPOSE 5000
 CMD ["python", "app.py"]
 ```
 
-### 6. Orchestration et Persistance (`docker-compose.yml`)
+### 2. Orchestration et Persistance (`docker-compose.yml`)
 
 ```yaml
 services:
@@ -151,7 +144,7 @@ docker run -d \
 
 ## 🧪 Tests et Validation
 
-### 1. Vérifications manuelles rapides
+##### 1. Vérifications manuelles rapides
 
 * **Vérifier l'état du conteneur:**
   ```bash
@@ -169,7 +162,7 @@ docker run -d \
   docker volume inspect site-dynamique_sqlite_data
   ```
 
-### 2. Script de test automatisé (`tests/test.sh`)
+##### 2. Script de test automatisé (`tests/test.sh`)
 
 Ce script valide le démarrage, le healthcheck, l'enregistrement d'un nouveau message via formulaire (`POST`) ainsi que la **persistance des données après redémarrage du conteneur**.
 
